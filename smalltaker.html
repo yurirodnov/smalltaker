@@ -11,7 +11,7 @@
         padding: 0;
       }
 
-      body {
+      body.dark {
         font-family: Arial, Helvetica, sans-serif;
         font-size: 1.5em;
         width: 100%;
@@ -20,6 +20,17 @@
         justify-content: center;
         align-items: center;
         background-color: rgb(27, 26, 26);
+      }
+
+      .body.light {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 1.5em;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgb(233, 233, 233);
       }
 
       .container {
@@ -33,8 +44,12 @@
         /* border: 1px solid white; */
       }
 
-      h1 {
+      h1.dark {
         color: white;
+      }
+
+      h1.light {
+        color: black;
       }
 
       .question-block {
@@ -45,11 +60,11 @@
         height: 150px;
       }
 
-      .question {
+      .question.dark {
         color: azure;
       }
 
-      .button {
+      .button-next {
         position: relative;
         padding: 15px 30px;
         background-color: rgb(15, 15, 15);
@@ -60,13 +75,38 @@
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
       }
 
-      button:hover {
+      .button-next:hover {
         position: relative;
         cursor: pointer;
         box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
       }
 
-      .button:active {
+      .button-next:active {
+        position: relative;
+        top: 1px;
+        cursor: pointer;
+        background-color: rgb(0, 0, 0);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .button-theme {
+        position: relative;
+        padding: 15px 30px;
+        background-color: rgb(15, 15, 15);
+        color: white;
+        border-radius: 10px;
+        border: none;
+        font-size: 1.3em;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .button-theme:hover {
+        position: relative;
+        cursor: pointer;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .button-theme:active {
         position: relative;
         top: 1px;
         cursor: pointer;
@@ -104,16 +144,30 @@
       }
     </style>
   </head>
-  <body>
+  <body class="body dark">
     <div class="container">
-      <h1>Smalltalker</h1>
+      <h1 id="heading" class="heading dark">Smalltalker</h1>
       <div class="question-block" id="question-block">
-        <p id="question" class="question"></p>
+        <p id="question" class="question dark"></p>
       </div>
-      <button class="button" onclick="getRandomQuestion()">Next</button>
+      <button class="button-next dark" onclick="getRandomQuestion()">
+        Next
+      </button>
+      <button class="button-theme dark" onclick="changeTheme()">
+        Change theme
+      </button>
     </div>
 
     <script type="text/javascript">
+      let theme = "dark";
+      const body = document.querySelector("body");
+      const heading = document.getElementById("heading");
+      const question = document.getElementById("question");
+      const buttons = [...document.getElementsByTagName("button")];
+      buttons.forEach((btn) => btn.classList.add(theme));
+      body.classList.add(theme);
+      question.classList.add(theme);
+
       const list = [0, 1, 2];
       const questionsList = [
         "What weird food combinations do you really enjoy?",
@@ -619,7 +673,6 @@
         "What are you a stickler for?",
       ];
 
-      const question = document.getElementById("question");
       question.textContent =
         questionsList[Math.floor(Math.random() * questionsList.length)];
 
@@ -627,6 +680,34 @@
         question.textContent = "";
         question.textContent =
           questionsList[Math.floor(Math.random() * questionsList.length)];
+      };
+
+      const changeTheme = () => {
+        if (theme === "dark") {
+          buttons.forEach((btn) => btn.classList.remove(theme));
+          body.classList.remove(theme);
+          heading.classList.remove(theme);
+          question.classList.remove(theme);
+
+          theme = "light";
+
+          buttons.forEach((btn) => btn.classList.add(theme));
+          heading.classList.add(theme);
+          body.classList.add(theme);
+          question.classList.add(theme);
+        } else if (theme === "light") {
+          buttons.forEach((btn) => btn.classList.remove(theme));
+          body.classList.remove(theme);
+          heading.classList.remove(theme);
+          question.classList.remove(theme);
+
+          theme = "dark";
+
+          buttons.forEach((btn) => btn.classList.add(theme));
+          heading.classList.add(theme);
+          body.classList.add(theme);
+          question.classList.add(theme);
+        }
       };
     </script>
   </body>
