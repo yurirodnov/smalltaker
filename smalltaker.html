@@ -91,7 +91,7 @@
 
       .button-theme {
         position: relative;
-        padding: 15px 30px;
+        padding: 15px 15px;
         background-color: rgb(15, 15, 15);
         color: white;
         border-radius: 10px;
@@ -153,8 +153,12 @@
       <button class="button-next dark" onclick="getRandomQuestion()">
         Next
       </button>
-      <button class="button-theme dark" onclick="changeTheme()">
-        Change theme
+      <button
+        class="button-theme dark"
+        id="button-theme"
+        onclick="changeTheme()"
+      >
+        &#127774;
       </button>
     </div>
 
@@ -164,6 +168,7 @@
       const heading = document.getElementById("heading");
       const question = document.getElementById("question");
       const buttons = [...document.getElementsByTagName("button")];
+      const button = document.getElementById("button-theme");
       buttons.forEach((btn) => btn.classList.add(theme));
       body.classList.add(theme);
       question.classList.add(theme);
@@ -684,18 +689,22 @@
 
       const changeTheme = () => {
         if (theme === "dark") {
+          button.innerHTML = "";
+
           buttons.forEach((btn) => btn.classList.remove(theme));
           body.classList.remove(theme);
           heading.classList.remove(theme);
           question.classList.remove(theme);
 
           theme = "light";
-
+          button.innerHTML = "&#127771;";
           buttons.forEach((btn) => btn.classList.add(theme));
           heading.classList.add(theme);
           body.classList.add(theme);
           question.classList.add(theme);
         } else if (theme === "light") {
+          button.innerHTML = "";
+
           buttons.forEach((btn) => btn.classList.remove(theme));
           body.classList.remove(theme);
           heading.classList.remove(theme);
@@ -707,6 +716,7 @@
           heading.classList.add(theme);
           body.classList.add(theme);
           question.classList.add(theme);
+          button.innerHTML = "&#127774;";
         }
       };
     </script>
